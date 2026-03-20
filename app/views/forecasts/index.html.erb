@@ -1,0 +1,40 @@
+<main class="forecast-page" data-controller="forecast" data-forecast-day-value="<%= @day_offset %>">
+  <header class="page-header">
+    <h1>UK Holiday Forecast</h1>
+    <p class="page-subtitle">30-day weather outlook across the UK</p>
+  </header>
+
+  <div class="day-nav-wrapper" data-testid="day-nav">
+    <button class="day-nav__arrow day-nav__arrow--left"
+            data-testid="nav-arrow-left"
+            data-forecast-target="navLeft"
+            data-action="click->forecast#scrollLeft"
+            aria-label="Scroll days left">&#x2039;</button>
+
+    <div class="day-nav" data-forecast-target="nav">
+      <% (0..29).each do |offset| %>
+        <% date = Date.today + offset %>
+        <% rating = @day_ratings[offset] %>
+        <a href="<%= forecast_day_path(day: offset) %>"
+           data-turbo-frame="day-panel"
+           data-testid="day-link-<%= offset %>"
+           data-forecast-target="dayLink"
+           data-day="<%= offset %>"
+           class="day-nav__link day-nav__link--<%= rating %> <%= 'day-nav__link--active' if offset == @day_offset %> <%= 'day-nav__link--ensemble' if offset >= 16 %>">
+          <span class="day-nav__weekday"><%= date.strftime("%a") %></span>
+          <span class="day-nav__date"><%= date.strftime("%-d") %></span>
+        </a>
+      <% end %>
+    </div>
+
+    <button class="day-nav__arrow day-nav__arrow--right"
+            data-testid="nav-arrow-right"
+            data-forecast-target="navRight"
+            data-action="click->forecast#scrollRight"
+            aria-label="Scroll days right">&#x203A;</button>
+  </div>
+
+  <turbo-frame id="day-panel">
+    <%= render "forecasts/day_panel" %>
+  </turbo-frame>
+</main>

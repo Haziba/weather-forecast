@@ -1,0 +1,43 @@
+<turbo-frame id="day-panel" data-forecast-target="panel" data-day="<%= @day_offset %>">
+  <div class="day-header">
+    <div class="day-header__nav">
+      <% if @previous_day_offset %>
+        <a href="<%= forecast_day_path(day: @previous_day_offset) %>"
+           data-turbo-frame="day-panel"
+           data-testid="prev-day"
+           class="day-header__arrow">&larr; Previous</a>
+      <% else %>
+        <span class="day-header__arrow day-header__arrow--disabled">&larr; Previous</span>
+      <% end %>
+
+      <div class="day-header__title">
+        <h2><%= @current_date.strftime("%A %-d %B %Y") %></h2>
+        <% if @day_offset >= 16 %>
+          <span class="source-badge source-badge--ensemble" data-testid="source-badge">Ensemble forecast — less certain</span>
+        <% else %>
+          <span class="source-badge source-badge--forecast" data-testid="source-badge">Standard forecast</span>
+        <% end %>
+      </div>
+
+      <% if @next_day_offset %>
+        <a href="<%= forecast_day_path(day: @next_day_offset) %>"
+           data-turbo-frame="day-panel"
+           data-testid="next-day"
+           class="day-header__arrow">Next &rarr;</a>
+      <% else %>
+        <span class="day-header__arrow day-header__arrow--disabled">Next &rarr;</span>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="location-grid" data-testid="location-grid">
+    <% @locations.each do |location| %>
+      <% days = @forecasts[location.slug] %>
+      <% day = days&.at(@day_offset) %>
+      <% prev_day = @previous_day_forecasts&.dig(location.slug) %>
+      <% if day %>
+        <%= render "forecasts/location_card", location: location, day: day, prev_day: prev_day %>
+      <% end %>
+    <% end %>
+  </div>
+</turbo-frame>

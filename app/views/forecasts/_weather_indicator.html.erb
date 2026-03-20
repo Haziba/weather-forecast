@@ -1,0 +1,18 @@
+<div class="indicator <%= rating_class(rating) %>">
+  <span class="indicator__icon"><%= icon.html_safe %></span>
+  <span class="indicator__label"><%= label %></span>
+  <span class="indicator__value">
+    <% if value.nil? %>
+      <span class="indicator__na">N/A</span>
+    <% else %>
+      <%= value %><%= unit.html_safe %>
+    <% end %>
+    <% if comparison %>
+      <%= comparison %>
+    <% end %>
+  </span>
+  <% if defined?(detail) && detail %>
+    <span class="indicator__detail"><%= detail.html_safe %></span>
+  <% end %>
+  <span class="indicator__dot"></span>
+</div>

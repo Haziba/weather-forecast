@@ -1,0 +1,42 @@
+<div class="location-card <%= rating_class(day.overall_rating) %>" data-testid="location-card">
+  <div class="location-card__header">
+    <h3 class="location-card__name"><%= location.name %></h3>
+    <span class="location-card__weather-icon"><%= weather_emoji(day.weather_code) %></span>
+    <span class="location-card__description"><%= weather_description(day.weather_code) %></span>
+  </div>
+
+  <div class="location-card__indicators">
+    <%= render "forecasts/weather_indicator",
+      label: "Temperature",
+      icon: "&#x1F321;&#xFE0F;",
+      value: day.temperature_max,
+      detail: day.temperature_min ? "Low #{day.temperature_min}&deg;C".html_safe : nil,
+      unit: "&deg;C",
+      rating: day.temp_rating,
+      comparison: comparison_arrow(day.temperature_max, prev_day&.temperature_max, lower_is_better: false) %>
+
+    <%= render "forecasts/weather_indicator",
+      label: "Rain",
+      icon: "&#x1F4A7;",
+      value: day.rain,
+      unit: "mm",
+      rating: day.rain_rating,
+      comparison: comparison_arrow(day.rain, prev_day&.rain, lower_is_better: true) %>
+
+    <%= render "forecasts/weather_indicator",
+      label: "Cloud",
+      icon: "&#x2601;&#xFE0F;",
+      value: day.cloud_cover,
+      unit: "%",
+      rating: day.cloud_rating,
+      comparison: comparison_arrow(day.cloud_cover, prev_day&.cloud_cover, lower_is_better: true) %>
+
+    <%= render "forecasts/weather_indicator",
+      label: "Wind",
+      icon: "&#x1F4A8;",
+      value: day.wind_speed_max,
+      unit: "km/h",
+      rating: day.wind_rating,
+      comparison: comparison_arrow(day.wind_speed_max, prev_day&.wind_speed_max, lower_is_better: true) %>
+  </div>
+</div>
